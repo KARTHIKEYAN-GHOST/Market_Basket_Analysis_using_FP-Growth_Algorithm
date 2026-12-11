@@ -1,55 +1,52 @@
-# Market Basket Analysis using FP-Growth Algorithm
+# Market Basket Analysis using FP-Growth
 
-    This project performs Market Basket Analysis using the FP-Growth (Frequent Pattern Growth) algorithm to identify frequently co-occurring items in transactional data.
-
-    The implementation uses the mlxtend library on a retail transaction dataset.
-
-## Problem Statement
-
-    Retail and e-commerce businesses want to understand which products are frequently purchased together in order to:
-
-    Design product bundles
-
-    Improve cross-selling strategies
-
-    Optimize shelf placement
-
-    FP-Growth efficiently discovers these patterns without expensive candidate generation.
+This project applies the FP-Growth algorithm to a retail transaction dataset to find frequent itemsets. FP-Growth uses a compressed frequent-pattern tree rather than generating candidate itemsets in the same way as Apriori.
 
 ## Dataset
 
-    File: Market_Basket_Optimisation.csv
-
-    Each row represents a transaction
-
-    Each column contains an item (empty cells represent no purchase)
-
-## Tech Stack
-
-    Python
-
-    pandas
-
-    mlxtend
-
-    TransactionEncoder
-
-    Algorithm: FP-Growth
-
-## FP-Growth:
-
-    Compresses transactions into an FP-Tree
-
-    Avoids candidate generation (unlike Apriori)
-
-    Scales better for large datasets
+The repository contains `Market_Basket_Optimisation.csv`. The script reads it with pandas and passes the rows to `mlxtend.preprocessing.TransactionEncoder`.
 
 ## Workflow
 
-    Load transactional dataset
+1. Load the CSV.
+2. Fit and apply `TransactionEncoder`.
+3. Build a one-hot encoded pandas DataFrame.
+4. Run `mlxtend.frequent_patterns.fpgrowth` with `min_support=0.001` and `use_colnames=True`.
+5. Display the resulting frequent itemsets.
 
-    Encode transactions into one-hot format
+## Technology
 
-    Apply FP-Growth algorithm
+- Python
+- pandas
+- mlxtend (`TransactionEncoder` and `fpgrowth`)
 
-    Extract frequent itemsets based on support
+## Run locally
+
+```bash
+git clone https://github.com/KARTHIKEYAN-GHOST/Market_Basket_Analysis_using_FP-Growth_Algorithm.git
+cd Market_Basket_Analysis_using_FP-Growth_Algorithm
+
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install pandas mlxtend
+```
+
+The script currently reads `/content/Market_Basket_Optimisation.csv`, a Google Colab path. Change it to:
+
+```python
+df = pd.read_csv("Market_Basket_Optimisation.csv")
+```
+
+Run:
+
+```bash
+python fp_growth_implementation.py
+```
+
+## Output
+
+The `fpgrowth` call returns a DataFrame of frequent itemsets and their support values. The current script does not generate association rules or save the result to a file.
+
+## Notes
+
+`min_support=0.001` is a relatively low threshold and may return many itemsets. Tune it according to the number of transactions and the usefulness of the resulting patterns. Frequent co-occurrence does not imply causation.
